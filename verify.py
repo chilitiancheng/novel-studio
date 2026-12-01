@@ -15,15 +15,30 @@ if manifest_path.exists():
         slug = game.get('slug', '')
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug), 'Invalid game directory'
         entries = game.get('files', {})
-        assert {'index.html', 'story.css', 'story.js'} <= entries.keys(), 'Missing reading game entry files'
+        website = game.get('format') == 'website'
+        assert ({'index.html'} if website else {'index.html', 'story.css', 'story.js'}) <= entries.keys(), 'Missing reading game entry files'
         for name, digest in entries.items():
-            assert re.fullmatch(r'(?:index\.html|story\.(?:css|js)|music-meta\.js|pcm-runtime\.js|video-data\.js|music/track-[0-9]+-[0-9]+\.js|assets/media-[0-9]+\.(?:png|jpg|jpeg|gif|webp|svg))', name), 'Unexpected reading game file; drafts must stay private'
+            assert re.fullmatch(r'(?:index\.html|story\.(?:css|js)|music-meta\.js|pcm-runtime\.js|video-data\.js|music/track-[0-9]+-[0-9]+\.js|assets/(?:media-[0-9]+\.(?:png|jpg|jpeg|gif|webp|svg)|cover-pixel\.woff2|cover-font-license\.json))', name), 'Unexpected reading game file; drafts must stay private'
             path = site / 'play' / slug / name
             assert path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == digest, 'Published reading game changed without updating its explicit manifest'
             public_games.add('play/' + slug + '/' + name)
         entry = (site / 'play' / slug / 'index.html').read_text()
         assert 'class="book-reader"' in entry and 'id="workskin"' in entry, 'Missing reading game'
-        assert not re.search(r'(?:src|href)=[\"\']https?://|\son[a-z]+=', entry, re.I), 'Reading game must contain local resources and no inline event handlers'
+        assert not re.search(r'\son[a-z]+=', entry, re.I), 'No inline event attributes in reading games'
+        if website:
+            from html.parser import HTMLParser
+            from urllib.parse import urlsplit
+            class ResourceCheck(HTMLParser):
+                def handle_starttag(self, tag, attributes):
+                    attributes = dict(attributes)
+                    for key in ('src', 'href'):
+                        value = attributes.get(key, '')
+                        assert not value.lower().startswith(('javascript:', 'http:')), 'Unsafe website resource'
+                        if value.startswith('https://'):
+                            assert urlsplit(value).hostname == 'chilitiancheng.github.io', 'Unexpected external publication host'
+            ResourceCheck().feed(entry)
+        else:
+            assert not re.search(r'(?:src|href)=[\"\']https?://', entry, re.I), 'Legacy reading games must contain local resources'
 public_media = files - expected - public_audio - public_games
 assert expected <= files, 'Missing application files'
 for name in public_media:
