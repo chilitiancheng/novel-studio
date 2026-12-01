@@ -294,3 +294,5 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh}body>main{
 .zip-chapter-selection{margin:14px 0;padding:12px;border:1px solid #b9c2b5;border-radius:8px}.zip-chapter-selection>div:first-of-type{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:8px}.zip-chapter-selection button{margin-right:8px}.zip-chapter-selection small{display:block;margin-top:8px;line-height:1.6;color:#666}#zipChapterList{max-height:220px;overflow-y:auto}#zipChapterList label{display:flex;align-items:center;padding:6px}#zipChapterList input{margin-right:8px;flex:none}
 
 .inventory-author-image{display:block;max-width:130px;max-height:150px;margin:10px auto}#workItemsBody textarea{min-height:110px}#workItemsBody>button{margin:6px 5px 6px 0}#workItemsBody small{display:block;line-height:1.6;margin:8px 0}
+
+.visual-canvas-holder{position:relative;width:100%;overflow:hidden;margin:10px auto 16px}.visual-canvas-holder #visualFrame{display:block;border:0}
