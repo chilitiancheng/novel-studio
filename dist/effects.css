@@ -2371,3 +2371,16 @@
 #workskin .free-text-box.free-x-100{left:100%}
 #workskin .free-text-box.free-y-100{top:100%;max-height:0%}
 #workskin .free-text-box.free-w-100{width:100%}
+
+/* Square pixel-style dialogue; chapter colors, no rounded corners. */
+#workskin .pixel-dialogue{position:relative;display:block;width:100%;min-height:116px;margin:16px 0 6px;padding:24px 28px;background:#d3d3d3;color:#252525;border:4px double #333;border-radius:0;box-shadow:4px 4px 0 #333;line-height:1.65;text-align:left;word-wrap:break-word;box-sizing:border-box}
+#workskin .pixel-dialogue-name{display:table;position:relative;max-width:90%;margin:-42px 0 14px;padding:4px 16px;border:3px solid #333;border-radius:0;background:#d3d3d3;color:#252525;font-weight:bold;line-height:1.4;word-wrap:break-word}
+#workskin .pixel-dialogue-body{display:block;min-height:1.65em;font-size:100%;line-height:1.65;color:inherit}
+#workskin .pixel-dialogue-body p,#workskin .pixel-dialogue-body div{color:inherit;margin:0 0 .45em}
+#workskin .pixel-dialogue-body p:last-child{margin-bottom:0}
+#workskin .theme-black .pixel-dialogue{background:#080808;color:#f5f5f5;border-color:#eee;box-shadow:4px 4px 0 #777}
+#workskin .theme-black .pixel-dialogue-name{background:#080808;color:#f5f5f5;border-color:#eee}
+#workskin .theme-white .pixel-dialogue{background:#fff;color:#222;border-color:#222;box-shadow:4px 4px 0 #777}
+#workskin .theme-white .pixel-dialogue-name{background:#fff;color:#222;border-color:#222}
+#workskin .theme-gray .pixel-dialogue{background:#d3d3d3;color:#252525;border-color:#333;box-shadow:4px 4px 0 #777}
+#workskin .theme-gray .pixel-dialogue-name{background:#d3d3d3;color:#252525;border-color:#333}
