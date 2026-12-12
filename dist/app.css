@@ -296,3 +296,5 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh}body>main{
 .inventory-author-image{display:block;max-width:130px;max-height:150px;margin:10px auto}#workItemsBody textarea{min-height:110px}#workItemsBody>button{margin:6px 5px 6px 0}#workItemsBody small{display:block;line-height:1.6;margin:8px 0}
 
 .visual-canvas-holder{position:relative;width:100%;overflow:hidden;margin:10px auto 16px}.visual-canvas-holder #visualFrame{display:block;border:0}
+
+#dialogueTools label{display:block;margin:9px 0}#dialogueTools input,#dialogueTools textarea,#dialogueTools select{display:block;width:100%;box-sizing:border-box;margin-top:5px;font:inherit}#dialogueTools textarea{resize:vertical}.dialogue-tool-actions{display:flex;flex-wrap:wrap}.dialogue-tool-actions button{margin:4px 5px 4px 0}
