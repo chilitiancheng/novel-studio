@@ -2384,3 +2384,12 @@
 #workskin .theme-white .pixel-dialogue-name{background:#fff;color:#222;border-color:#222}
 #workskin .theme-gray .pixel-dialogue{background:#d3d3d3;color:#252525;border-color:#333;box-shadow:4px 4px 0 #777}
 #workskin .theme-gray .pixel-dialogue-name{background:#d3d3d3;color:#252525;border-color:#333}
+
+/* Dialogue portrait uses normal flow so it remains inside the page and moves with its dialogue. */
+#workskin .pixel-dialogue-scene{position:relative;display:block;width:100%;padding-top:0;box-sizing:border-box}
+#workskin .pixel-dialogue-scene .pixel-dialogue-portrait{display:block;position:relative;z-index:0;width:auto;height:auto;max-width:70%;max-height:240px;margin:0 auto -24px 4%;border:0;background:transparent}
+#workskin .pixel-dialogue-scene.portrait-side-right .pixel-dialogue-portrait{margin-left:auto;margin-right:4%}
+#workskin .pixel-dialogue-scene.portrait-side-center .pixel-dialogue-portrait{margin-left:auto;margin-right:auto}
+#workskin .pixel-dialogue-scene.portrait-size-small .pixel-dialogue-portrait{max-height:160px}
+#workskin .pixel-dialogue-scene.portrait-size-large .pixel-dialogue-portrait{max-height:320px}
+#workskin .pixel-dialogue-scene .pixel-dialogue{z-index:1}
