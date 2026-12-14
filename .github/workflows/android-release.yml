@@ -1,0 +1,24 @@
+name: Publish signed Android test package
+on:
+  push:
+    branches: [main]
+    paths: ['android/releases/**', 'android/restore.py', '.github/workflows/android-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify signed APK
+        run: python3 android/restore.py
+      - name: Publish permanent download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=android-20261214
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --title '真实剧院·新版测试 2026-12-14' --notes '新版独立安装，与旧版并存。旧存档保留在旧版，不会自动迁移。安装文件已校验 SHA256；签名私钥由作者单独保管，不存放在公开仓库。'
+          fi
+          gh release upload "$tag" android/output/real-theatre-20261214.apk --clobber
