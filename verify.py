@@ -18,7 +18,7 @@ if manifest_path.exists():
         website = game.get('format') == 'website'
         assert ({'index.html'} if website else {'index.html', 'story.css', 'story.js'}) <= entries.keys(), 'Missing reading game entry files'
         for name, digest in entries.items():
-            assert re.fullmatch(r'(?:index\.html|story\.(?:css|js)|music-meta\.js|pcm-runtime\.js|video-data\.js|music/track-[0-9]+-[0-9]+\.js|assets/(?:media-[0-9]+\.(?:png|jpg|jpeg|gif|webp|svg)|cover-pixel\.woff2|cover-font-license\.json))', name), 'Unexpected reading game file; drafts must stay private'
+            assert re.fullmatch(r'(?:index\.html|story\.(?:css|js)|music-meta\.js|pcm-runtime\.js|video-data\.js|music/track-[0-9]+-[0-9]+\.js|assets/(?:media-[0-9]+\.(?:png|jpg|jpeg|gif|webp|svg)|cover-pixel\.woff2|cover-font-license\.json|scene-video-[01]-h264\.mp4))', name), 'Unexpected reading game file; drafts must stay private'
             path = site / 'play' / slug / name
             assert path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == digest, 'Published reading game changed without updating its explicit manifest'
             public_games.add('play/' + slug + '/' + name)

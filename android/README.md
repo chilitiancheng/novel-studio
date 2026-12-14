@@ -2,9 +2,9 @@
 
 当前新版包名 `io.paper.realtheatre.next`，与旧版 `io.paper.realtheatre.test` 并存。旧版存档留在旧版，新版不会自动迁移。
 
-下载：GitHub Releases → android-20261214 → real-theatre-20261214.apk。
+下载：GitHub Releases → android-20261214-2 → real-theatre-20261214-2.apk。
 
-`releases/20261214/real-theatre-20261214.apk` 是完整已签名 APK；`manifest.json` 保存包体大小及 SHA256。工作流会校验并发布到 Releases。这里不保存任何明文私钥或密码。
+`releases/20261214-2/real-theatre-20261214-2.apk` 是完整已签名 APK；`manifest.json` 保存包体大小及 SHA256。工作流会校验并发布到 Releases。这里不保存任何明文私钥或密码。
 
 ## 恢复 APK
 
@@ -23,3 +23,5 @@ python android/build.py --keystore /private/real-theatre-next.jks --password-fil
 ```
 
 保留包名和原签名，只增加 apktool.yml 的 versionCode 后重建，可覆盖更新此新版。工具不会替你创建替代密钥。构建缓存与私密材料不能提交仓库。
+
+2026-12-14 第二版：versionCode 2026121402，包名与签名沿用第一版，可覆盖升级，保留第一版新版应用的存档；12 月 1 日旧版应用仍独立保留。两段视频均为包内 H.264/AAC，通过本地 Blob 加载，原始媒体文件不修改。

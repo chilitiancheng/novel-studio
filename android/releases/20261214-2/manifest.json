@@ -1,0 +1,15 @@
+{
+  "version": "2026.12.14-test2",
+  "versionCode": 2026121402,
+  "package": "io.paper.realtheatre.next",
+  "apk": "real-theatre-20261214-2.apk",
+  "size": 19132211,
+  "sha256": "551f79a517400dc3ae0d81f29fa96659e5be33322f005ca9871c7881cb7c5671",
+  "certificateSha256": "740ff378a3a7c0b8fec0180abcf238d824cefe7eb553586dfb9d1085c3c72649",
+  "changes": [
+    "author-supplied cover kept unchanged",
+    "compact author preview UI restored",
+    "unified paper typography and controls",
+    "active-scene video playback, H264 compatibility copies bundled as local Blob sources"
+  ]
+}
