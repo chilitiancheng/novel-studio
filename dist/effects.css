@@ -2393,3 +2393,7 @@
 #workskin .pixel-dialogue-scene.portrait-size-small .pixel-dialogue-portrait{max-height:160px}
 #workskin .pixel-dialogue-scene.portrait-size-large .pixel-dialogue-portrait{max-height:320px}
 #workskin .pixel-dialogue-scene .pixel-dialogue{z-index:1}
+
+#workskin .free-text-box details.dialogue-reveal{margin:0;padding:0;border:0;background:transparent;color:inherit}
+#workskin .free-text-box .dialogue-reveal>summary{display:block;cursor:pointer;list-style:none;text-align:center}
+#workskin .free-text-box .dialogue-reveal[open]>summary{display:none}
