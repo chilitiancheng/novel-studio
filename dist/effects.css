@@ -2397,3 +2397,10 @@
 #workskin .free-text-box details.dialogue-reveal{margin:0;padding:0;border:0;background:transparent;color:inherit}
 #workskin .free-text-box .dialogue-reveal>summary{display:block;cursor:pointer;list-style:none;text-align:center}
 #workskin .free-text-box .dialogue-reveal[open]>summary{display:none}
+
+#workskin .free-text-box.free-align-left,#workskin .free-text-box.free-align-left .pixel-dialogue{text-align:left}
+#workskin .free-text-box.free-align-center,#workskin .free-text-box.free-align-center .pixel-dialogue{text-align:center}
+#workskin .free-text-box.free-align-right,#workskin .free-text-box.free-align-right .pixel-dialogue{text-align:right}
+#workskin .free-text-box.free-pos-top{top:0;max-height:100%}
+#workskin .free-text-box.free-pos-center{top:50%;max-height:100%;transform:translateY(-50%)}
+#workskin .free-text-box.free-pos-bottom{top:auto;bottom:0;max-height:100%}
