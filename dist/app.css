@@ -302,3 +302,23 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh}body>main{
 .chapter-reading-settings{max-width:320px;padding:10px 0;border-bottom:1px solid #dce3d6}.chapter-reading-settings label{display:block;white-space:normal;margin:10px 0 5px;line-height:1.6}.chapter-reading-settings input[type=checkbox]{width:14px;min-width:14px;height:14px;margin-right:6px;vertical-align:middle}.chapter-reading-settings small{display:block;font-size:11px;line-height:1.6;color:#64725e;white-space:normal}.chapter-bar .file-menu-items{max-height:75vh;overflow-y:auto}
 
 .dialogue-portrait-settings{margin:12px 0;padding:9px;border:1px solid #dce3d6}.dialogue-portrait-settings summary{cursor:pointer;font-size:12px}.dialogue-portrait-layout{display:flex;gap:10px}.dialogue-portrait-layout>label{flex:1;min-width:0}#dialoguePortraitPreview{display:block;max-width:100%;max-height:170px;margin:10px auto}#dialoguePortraitPreview[hidden]{display:none}#dialogueTools .dialogue-tool-actions{display:flex;flex-wrap:wrap}#openDialogueTools{font:inherit}
+
+
+/* Compact, task-focused sidebar. */
+#studioTools .tool-category>label,#studioTools #toolCategory{display:none!important}
+#studioTools .tool-tabs{display:flex;flex-wrap:wrap;margin-bottom:12px}
+#studioTools .tool-tabs button{flex:1;min-width:40px;margin:0 2px;padding:9px 3px;font-size:12px;border:1px solid transparent;background:transparent;color:inherit;border-radius:4px}
+#studioTools .tool-tabs button[aria-pressed=true]{background:#e9efe4;border-color:#b9c9af;color:#24462b;font-weight:600}
+#studioTools .sidebar-context{padding:8px 0;line-height:1.5}
+#studioTools .sidebar-context>span{display:none}
+#studioTools .sidebar-context strong{font-size:12px;font-weight:500}
+#studioTools .tool-section,#studioTools .sidebar-section{margin:0 0 8px;border-radius:5px}
+#studioTools .tool-section>summary,#studioTools .sidebar-section>summary{padding:11px 10px;font-weight:500}
+#studioTools .optional-tool-help{clear:both;margin:8px 0 4px;padding:0;border:0;background:transparent}
+#studioTools .optional-tool-help>summary{font-size:11px;color:#77846e;padding:4px 0;cursor:pointer}
+#studioTools .optional-tool-help small,#studioTools .optional-tool-help p{font-size:11px;line-height:1.6;margin:6px 0}
+#studioTools label{line-height:1.5}
+.visual-optional-help{margin:4px 12px;font-size:11px;color:#77846e}
+.visual-optional-help>summary{cursor:pointer}
+.visual-optional-help .visual-help{margin:5px 0}
+.author-frame-retained{display:block;border:0}
