@@ -323,6 +323,24 @@ function installInteractiveScenes(){
  scenes.forEach(function(scene){var config;try{config=JSON.parse(scene.getAttribute('data-scene'));}catch(ignored){return;}if(!config||!Array.isArray(config.spots))return;
   var chapter=scene.closest('.reader-chapter'),scope=(chapter?chapter.getAttribute('data-chapter-id')+':':'')+config.key,prefix='__scene:'+scope+':';
   scene.addEventListener('click',function(e){if(e.target.closest('.interactive-board'))e.stopPropagation();});
+  // A floating caption can sit above a hotspot. Forward clicks on its plain text
+  // to the hotspot under that point, or to its overlapping matching label.
+  const page=scene.closest('.step-text');
+  if(page)page.addEventListener('click',function(event){
+   const box=event.target.closest('.free-text-box');
+   if(!box||event.target.closest('details,button,a,input,select,textarea,[tabindex],.pixel-dialogue,.text-appear-click,.text-terminal,.font-art,.text-redact,.inline-spoiler'))return;
+   const caption=box.textContent.trim(),rect=box.getBoundingClientRect();
+   const buttons=Array.from(scene.querySelectorAll('button[data-scene-spot]'));
+   const target=buttons.find(function(button){
+    const r=button.getBoundingClientRect();
+    return event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom;
+   })||buttons.find(function(button){
+    const name=button.getAttribute('aria-label'),r=button.getBoundingClientRect();
+    return name&&(caption===name||caption===name+'系统')&&rect.left<r.right&&rect.right>r.left&&rect.top<r.bottom&&rect.bottom>r.top;
+   });
+   if(target){event.preventDefault();event.stopImmediatePropagation();target.click();}
+  },true);
+
   config.spots.slice(0,40).forEach(function(spot){var button=Array.from(scene.querySelectorAll('[data-scene-spot]')).find(function(b){return b.getAttribute('data-scene-spot')===spot.id;});if(!button)return;
    button.style.left=spot.x+'%';button.style.top=spot.y+'%';button.style.width=spot.w+'%';button.style.height=spot.h+'%';button.classList.toggle('labels-hidden',!config.labels);
    button.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();if(scene.closest('[hidden]'))return;var flags=window.paperStoryFlags,book=scene.closest('.book-reader');if(!flags||book&&book.paperReaderActive&&!book.paperReaderActive())return show('调查结果','剧情状态尚未准备好，请稍后再试。',null,button);
@@ -1027,7 +1045,7 @@ $('downloadCSS').onclick=()=>download('纸间-通用.css',css,'text/css');
 $('downloadChapter').onclick=()=>{if(generate()===false)return;download((book.chapters.find(c=>c.id===book.active).title||'章节').replace(/[\\/:*?"<>|]/g,'-')+'.html',$('htmlOutput').value,'text/html');};
 (async()=>{
 let localDocument=readStored(DRAFT_KEY)||readStored(BACKUP_KEY),indexedDocument=await readIndexedDraft();if(!localDocument&&!indexedDocument){localDocument=readStored('paper-studio-document-v3')||readStored('paper-studio-backup-v3')||readStored('paper-studio-document-v2')||readStored('paper-studio-backup-v2')||readStored('paper-studio-document-v1')||readStored('paper-studio-backup-v1');indexedDocument=await readIndexedDraft('paper-studio-document-v3');}const savedDocument=indexedDocument&&(!localDocument||Date.parse(indexedDocument.savedAt)>Date.parse(localDocument.savedAt||'1970-01-01'))?indexedDocument:localDocument;if(savedDocument){restoreMusicAssets(savedDocument.assets);restoreImageAssets(savedDocument.images);restoreVideoAssets(savedDocument.videos);const migrated=migrateEditor(sanitizeDocument(savedDocument.html));editor.innerHTML=migrated.html;applySettings({...savedDocument.settings,storyFull:savedDocument.editorVersion>=2?savedDocument.settings.storyFull:migrated.interactive});}else{try{const migrated=migrateEditor(sanitizeDocument(localStorage.getItem('paper-studio-v1')||editor.innerHTML||''));editor.innerHTML=migrated.html;$('storyFull').checked=migrated.interactive;}catch{editor.innerHTML='';}}
-initBook(savedDocument);initializeWorks(savedDocument);document.body.classList.remove('preview');editor.hidden=false;$('rawDocument').hidden=true;$('outputPanel').hidden=true;setEditable();checkpoint();const embeddedCSS=$('effects').textContent;(embeddedCSS?Promise.resolve(embeddedCSS):fetch('effects.css?v=175').then(r=>r.text())).then(t=>{css=t;$('effects').textContent=t;showView('graph');$('startupStatus').hidden=true;}).catch(error=>{showView('original');$('startupStatus').textContent='工作台启动未完成，已切换到正文编辑。请先保存草稿。'+error.message;});
+initBook(savedDocument);initializeWorks(savedDocument);document.body.classList.remove('preview');editor.hidden=false;$('rawDocument').hidden=true;$('outputPanel').hidden=true;setEditable();checkpoint();const embeddedCSS=$('effects').textContent;(embeddedCSS?Promise.resolve(embeddedCSS):fetch('effects.css?v=176').then(r=>r.text())).then(t=>{css=t;$('effects').textContent=t;showView('graph');$('startupStatus').hidden=true;}).catch(error=>{showView('original');$('startupStatus').textContent='工作台启动未完成，已切换到正文编辑。请先保存草稿。'+error.message;});
 
 window.addEventListener('resize',()=>{if(graphView){applyGraphZoom(Math.min(graphZoom,Math.max(.25,($('graphViewport').clientWidth-12)/(GRAPH_WIDTH+60))),false);}});
 
@@ -1509,7 +1527,10 @@ function renderVisualScene(){
  let markup;
  if(item.kind==='branch'){const prompt=source.querySelector('[data-field=branch-prompt]');markup=page(tagged(prompt)+[...source.querySelector('[data-field=options]').children].map(option=>'<div class="option-btn">'+tagged(option.querySelector('[data-field=option-title]'))+'</div>').join(''));}
  else if(item.kind!=='effect'){const field=item.kind==='choice'?item.textSource:source;markup=page(tagged(field));}
- else{const clone=source.cloneNode(true),realFields=[...source.querySelectorAll('[data-field]')],cloneFields=[...clone.querySelectorAll('[data-field]')];const wanted=type==='letter'?['letter-face','after-text']:type==='journal'?['page-body','after-text']:type==='sms'?['sms-text','after-text']:type==='polaroid'?['body','photo-back','after-text']:['body','after-text'];for(let i=0;i<realFields.length;i++){if(wanted.includes(realFields[i].dataset.field)&&!realFields[i].querySelector('.edit-block'))cloneFields[i].innerHTML=tagged(realFields[i]);}
+ else{const clone=source.cloneNode(true),realFields=[...source.querySelectorAll('[data-field]')],cloneFields=[...clone.querySelectorAll('[data-field]')];const wanted=type==='letter'?['letter-face','after-text']:type==='journal'?['page-body','after-text']:type==='sms'?['sms-text','after-text']:type==='polaroid'?['body','photo-back','after-text']:['body','after-text'];for(let i=0;i<realFields.length;i++){const field=realFields[i];
+ // Blank editor placeholders otherwise change the height used to fit the scene image.
+ if(type==='scene'&&!field.textContent.trim()&&!field.querySelector('img,video,details,.edit-block'))continue;
+ if(wanted.includes(field.dataset.field)&&!field.querySelector('.edit-block'))cloneFields[i].innerHTML=tagged(field);}
  const host=document.createElement('div');host.append(clone);const previous=imageTarget;imageTarget='preview';visualLetterRendering=true;try{markup=effectPage(renderParts(host)[0]?.html||'');}catch(error){notice('画面暂无法显示：'+error.message);return;}finally{imageTarget=previous;visualLetterRendering=false;}
  const mapText=(field,selector)=>{const actual=source.querySelector('[data-field="'+field+'"]');if(actual)direct.push({key:marker(actual,true),selector});};
  if(type==='letter'){mapText('sender','.letter_cover_text_top');mapText('recipient','.letter_cover_text');}
@@ -1521,7 +1542,7 @@ function renderVisualScene(){
  const temp=document.createElement('div');temp.innerHTML=markup;temp.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));temp.querySelectorAll('audio,video').forEach(el=>{el.removeAttribute('autoplay');el.removeAttribute('controls');});temp.querySelectorAll('input,button,select').forEach(el=>el.disabled=true);
  for(const entry of direct){let el=temp.querySelector(entry.selector);if(!el&&type==='letter'&&/^\.letter_cover_text/.test(entry.selector)){el=document.createElement('div');el.className=entry.selector.slice(1);temp.querySelector('.letter_cover').append(el);}if(!el&&(type==='flash'||source.dataset.pageFlash==='yes')&&entry.selector==='.flash-overlay-copy'){el=document.createElement('div');el.className='flash-overlay-copy';temp.querySelector('.flash-scene,.attached-flash-scene').append(el);}if(el){el.dataset.visualKey=entry.key;el.classList.add('paper-surface','visual-copy');}}
  // Empty captions remain visible editing targets without introducing placeholder text into the manuscript.
- if(item.kind==='effect'){const after=source.querySelector(':scope > [data-field=after-text]');if(after&&![...visualBindings.entries()].some(([key,binding])=>binding.field===after&&temp.querySelector('[data-visual-key="'+key+'"]'))){temp.querySelector('.effect-page-content').insertAdjacentHTML('beforeend','<div class="visual-after">'+tagged(after)+'</div>');}}
+ if(item.kind==='effect'){const after=source.querySelector(':scope > [data-field=after-text]');if(after&&(type!=='scene'||after.textContent.trim()||after.querySelector('img,video,details,.edit-block'))&&![...visualBindings.entries()].some(([key,binding])=>binding.field===after&&temp.querySelector('[data-visual-key="'+key+'"]'))){temp.querySelector('.effect-page-content').insertAdjacentHTML('beforeend','<div class="visual-after">'+tagged(after)+'</div>');}}
  temp.querySelectorAll('.free-text-box,.free-text-marker').forEach(el=>el.remove());const freePage=temp.querySelector('.step-text');if(freePage){freePage.classList.add('free-canvas');for(const free of readFreeTexts(source)){const key='free-'+free.id;visualBindings.set(key,{field:source,plain:false,freeTextId:free.id});freePage.insertAdjacentHTML('beforeend',freeTextHTML(free,true,key));}}
  temp.querySelectorAll('.free-text-box').forEach(box=>{if(box.querySelector('.pixel-dialogue'))box.setAttribute('data-author-dialogue','');});
  temp.querySelectorAll('.visual-copy').forEach(el=>{el.contentEditable='true';el.setAttribute('role','textbox');el.setAttribute('spellcheck','false');el.dataset.placeholder='点击这里编辑…';});
