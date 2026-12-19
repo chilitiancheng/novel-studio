@@ -2404,3 +2404,8 @@
 #workskin .free-text-box.free-pos-top{top:0;max-height:100%}
 #workskin .free-text-box.free-pos-center{top:50%;max-height:100%;transform:translateY(-50%)}
 #workskin .free-text-box.free-pos-bottom{top:auto;bottom:0;max-height:100%}
+
+/* Explicit page and textbox alignment also applies to terminal text. */
+#workskin .game-container .step-text.page-text-left > .step-inner > .text-content .text-terminal,#workskin .game-container .step-text.page-text-left > .step-inner > .fork-content .text-terminal,#workskin .game-container .step-text.page-text-left > .step-inner > .effect-page-content .text-terminal,#workskin .free-text-box.free-align-left .text-terminal{text-align:left}
+#workskin .game-container .step-text.page-text-center > .step-inner > .text-content .text-terminal,#workskin .game-container .step-text.page-text-center > .step-inner > .fork-content .text-terminal,#workskin .game-container .step-text.page-text-center > .step-inner > .effect-page-content .text-terminal,#workskin .free-text-box.free-align-center .text-terminal{text-align:center}
+#workskin .game-container .step-text.page-text-right > .step-inner > .text-content .text-terminal,#workskin .game-container .step-text.page-text-right > .step-inner > .fork-content .text-terminal,#workskin .game-container .step-text.page-text-right > .step-inner > .effect-page-content .text-terminal,#workskin .free-text-box.free-align-right .text-terminal{text-align:right}
