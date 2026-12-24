@@ -322,3 +322,10 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh}body>main{
 .visual-optional-help>summary{cursor:pointer}
 .visual-optional-help .visual-help{margin:5px 0}
 .author-frame-retained{display:block;border:0}
+
+.preview-sound-repair{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px;padding:12px 16px;border:1px solid #d6be91;border-radius:6px;background:#fffaf1;color:#4b402d}
+.preview-sound-repair[hidden]{display:none}
+.preview-sound-repair strong{font-size:13px;font-weight:500}
+.preview-sound-repair label{display:flex;align-items:center;gap:8px;font-size:12px}
+.preview-sound-repair select{max-width:340px;padding:7px}
+.preview-sound-repair button{padding:8px 12px}
