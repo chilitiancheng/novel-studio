@@ -329,3 +329,5 @@ html,body{height:100%;overflow:hidden}body{height:100vh;height:100dvh}body>main{
 .preview-sound-repair label{display:flex;align-items:center;gap:8px;font-size:12px}
 .preview-sound-repair select{max-width:340px;padding:7px}
 .preview-sound-repair button{padding:8px 12px}
+
+.preview-panel .preview-sound-repair{flex:0 0 auto}
