@@ -2,7 +2,15 @@ from pathlib import Path
 import re, json, hashlib
 root = Path(__file__).parent
 site = root / 'dist'
-expected = {'index.html', 'app.js', 'media.js', 'app.css', 'effects.css'}
+expected = {'index.html', 'app.js', 'media.js', 'app.css', 'effects.css', 'download/real-theatre/index.html'}
+public_android = {'download/real-theatre/real-theatre-20261224.apk', 'download/real-theatre/real-theatre-apk.zip'}
+# Explicitly authorized public Android delivery; keep private signing files excluded.
+apk_path = site / 'download/real-theatre/real-theatre-20261224.apk'
+assert hashlib.sha256(apk_path.read_bytes()).hexdigest() == 'f17f6dde783148a383919cb2cc07842ce8f23b1e2c61b10690c512ca48a855ab', 'Android download package changed'
+from zipfile import ZipFile
+with ZipFile(site / 'download/real-theatre/real-theatre-apk.zip') as android_zip:
+    assert android_zip.namelist() == ['real-theatre-20261224.apk'], 'Unexpected file in public Android ZIP'
+    assert hashlib.sha256(android_zip.read('real-theatre-20261224.apk')).hexdigest() == hashlib.sha256(apk_path.read_bytes()).hexdigest(), 'Android ZIP differs from signed APK'
 public_audio = {'audio/lv_0_20261021200729.mp3'}  # Explicitly requested public music file.
 files = {p.relative_to(site).as_posix() for p in site.rglob('*') if p.is_file()}
 # Only the reading games explicitly listed by the author are public; draft JSON stays excluded.
@@ -39,7 +47,7 @@ if manifest_path.exists():
             ResourceCheck().feed(entry)
         else:
             assert not re.search(r'(?:src|href)=[\"\']https?://', entry, re.I), 'Legacy reading games must contain local resources'
-public_media = files - expected - public_audio - public_games
+public_media = files - expected - public_audio - public_games - public_android
 assert expected <= files, 'Missing application files'
 for name in public_media:
     assert re.fullmatch(r'media/media-[a-z0-9]+-[a-z0-9]+\.(?:png|jpg|gif|webp|mp4|mp3|m4a|wav|ogg)', name), 'Only user-uploaded media allowed in media directory'
