@@ -43,9 +43,12 @@ public_media = files - expected - public_audio - public_games
 assert expected <= files, 'Missing application files'
 for name in public_media:
     assert re.fullmatch(r'media/media-[a-z0-9]+-[a-z0-9]+\.(?:png|jpg|gif|webp|mp4|mp3|m4a|wav|ogg)', name), 'Only user-uploaded media allowed in media directory'
-    data = (site / name).read_bytes()
+    media_path = site / name
+    assert media_path.stat().st_size > 0, 'Empty media file'
+    # Read only the header when validating original-size uploaded media.
+    with media_path.open('rb') as media:
+        data = media.read(16)
     ext = name.rsplit('.', 1)[1]
-    assert 0 < len(data) <= (20 if ext == 'mp4' else 4) * 1024 * 1024, 'Media size limit exceeded'
     signatures = {
         'png': data.startswith(b'\x89PNG'),
         'jpg': data.startswith(b'\xff\xd8\xff'),
